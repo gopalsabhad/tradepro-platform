@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #0d1117;
+  color: #e6edf3;
+  overflow: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #484f58;
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+@layer components {
+  .panel {
+    @apply bg-surface-raised border border-surface-border rounded-lg;
+  }
+
+  .btn-buy {
+    @apply bg-accent-buy hover:bg-teal-500 text-white font-semibold transition-colors;
+  }
+
+  .btn-sell {
+    @apply bg-accent-sell hover:bg-red-400 text-white font-semibold transition-colors;
+  }
+
+  .input-field {
+    @apply w-full bg-surface border border-surface-border rounded-md px-3 py-2 text-sm
+           text-white placeholder-gray-500 focus:outline-none focus:border-accent-primary
+           transition-colors font-mono;
+  }
+
+  .tab-active {
+    @apply text-white border-b-2 border-accent-primary;
+  }
+
+  .tab-inactive {
+    @apply text-gray-400 hover:text-gray-200 border-b-2 border-transparent;
+  }
+}
